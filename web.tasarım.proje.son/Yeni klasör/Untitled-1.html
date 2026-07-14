@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKA 4: Nitelikli Eğitim - Dört Piksel</title>
+    
+    <style>
+        /* ================================================================
+           CSS (TASARIM) BÖLÜMÜ
+           ================================================================
+        */
+
+        /* GENEL AYARLAR */
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #eee;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        /* HEADER (ÜST BAŞLIK) - ANİMASYONLU */
+        .header {
+            /* Hareketli Kırmızı Arka Plan */
+            background: linear-gradient(-45deg, #C5192D, #7a0f1b, #e02b40, #911220);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 8px solid #911220;
+            position: relative; /* Buton konumlandırma için şart */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 42px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* YÜZEN KİTAP ANİMASYONU */
+        .header-icon {
+            width: 70px;
+            height: auto;
+            filter: invert(1) drop-shadow(3px 3px 3px rgba(0,0,0,0.3));
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .header p {
+            font-size: 18px;
+            margin-top: 10px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* --- YENİ VE ESTETİK SAĞ ÜST BUTON --- */
+        .ozel-baglanti-butonu {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            
+            /* Cam Görünümü (Glassmorphism) */
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(5px);
+            
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            
+            /* Animasyonlar */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            
+            /* Nabız Animasyonu Ekleme */
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Butonun etrafında yayılan halka efekti (Nabız) */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .ozel-baglanti-butonu:hover {
+            background-color: white;
+            color: #C5192D;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            animation: none; /* Üzerine gelince nabız dursun, sabit parlasın */
+        }
+        /* ------------------------------------- */
+
+
+        /* MENÜ */
+        .nav-menu {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ska-logo {
+            height: 40px;
+            vertical-align: middle;
+            margin-right: 15px;
+        }
+
+        .nav-menu button {
+            background-color: transparent;
+            color: rgb(254, 4, 4);
+            border: 2px solid rgb(248, 6, 6);
+            padding: 12px 25px;
+            margin: 0 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 4px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .nav-menu button:hover {
+            background-color: #C5192D;
+            border-color: #C5192D;
+            color: white;
+        }
+
+        /* İÇERİK KUTUSU */
+        .main-content {
+            width: 80%;
+            max-width: 1100px;
+            margin: 40px auto;
+            background-color: white;
+            padding: 60px;
+            border: 1px solid #ccc;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            min-height: 800px;
+        }
+
+        /* SAYFA GİZLEME/GÖSTERME */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* TİPOGRAFİ */
+        h2 {
+            color: #C5192D;
+            border-bottom: 3px solid #C5192D;
+            padding-bottom: 10px;
+            font-size: 30px;
+            margin-top: 0;
+        }
+
+        h3 {
+            background-color: #fce8ea;
+            padding: 20px;
+            border-left: 6px solid #C5192D;
+            color: #8a0f1d;
+            margin-top: 40px;
+            font-size: 22px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            text-align: justify;
+            font-size: 18px;
+        }
+
+        /* AFİŞ */
+        .afis-kutusu {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background-color: #8a1220; 
+        }
+
+        .afis-gorseli {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6); 
+        }
+
+        .slogan-kutusu {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .slogan-baslik {
+            font-size: 48px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+            font-family: 'Arial Black', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .slogan-alt {
+            font-size: 24px;
+            font-weight: 300;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.8);
+        }
+
+        /* GRAFİK */
+        .grafik-alani {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .grafik-satir { margin-bottom: 20px; }
+        .grafik-baslik { font-weight: bold; margin-bottom: 5px; display: block; }
+
+        .bar-arkaplan {
+            width: 100%;
+            background-color: #ddd;
+            height: 30px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar-doluluk {
+            height: 100%;
+            background-color: #C5192D;
+            text-align: right;
+            padding-right: 10px;
+            line-height: 30px;
+            color: white;
+            font-weight: bold;
+            font-family: Arial, sans-serif;
+        }
+
+        /* ANKET BUTONU */
+        .anket-link-butonu {
+            display: block;
+            width: 80%;
+            margin: 50px auto;
+            background-color: #C5192D;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(197, 25, 45, 0.4);
+            transition: transform 0.2s;
+            font-family: Arial, sans-serif;
+        }
+
+        .anket-link-butonu:hover {
+            background-color: #911220;
+            transform: scale(1.02);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #333;
+            color: #aaa;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        
+        <a href="index.html" target="_blank" class="ozel-baglanti-butonu">
+            🌍 ska 4 ana sitesine Git
+        </a>
+
+        <h1>
+            SKA 4 
+            <img src="https://cdn-icons-png.flaticon.com/512/2232/2232688.png" alt="Kitaplar" class="header-icon">
+            NİTELİKLİ EĞİTİM
+        </h1>
+        <p style="text-align: center"> Kapsayıcı ve Nitelikli Eğitimin Güvence Altına Alınması</p>
+    </div>
+
+    <div class="nav-menu">
+        <img src="logo.png" class="ska-logo" alt="Küresel Amaçlar Logosu">
+        
+        <button onclick="sayfaGoster('giris')">GİRİŞ & AFİŞ</button>
+        <button onclick="sayfaGoster('hedefler')">2030 HEDEFLERİ</button>
+        <button onclick="sayfaGoster('sorunlar')">KÜRESEL SORUNLAR</button>
+        <button onclick="sayfaGoster('cozumler')">ÇÖZÜM YOLLARI</button>
+        <button onclick="sayfaGoster('anket')">ANKET & GRAFİK</button>
+    </div>
+
+    <div class="main-content">
+
+        <div id="giris" class="page-section" style="display: block;">
+            
+            <div class="afis-kutusu">
+                <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" class="afis-gorseli" alt="Eğitim Afişi">
+                
+                <div class="slogan-kutusu">
+                    <div class="slogan-baslik">GELECEĞİ AYDINLAT, EĞİTİME GÜÇ KAT!</div>
+                    <div class="slogan-alt">Dört Piksel Grubu Final Projesi Sunar</div>
+                </div>
+            </div>
+
+            <h2>Nitelikli Eğitim: Küresel Bir Zorunluluk</h2>
+            <p>
+                Eğitim, sürdürülebilir kalkınmanın temel taşıdır ve insanların yaşam kalitesini artırmanın en etkili yoludur. Birleşmiş Milletler Sürdürülebilir Kalkınma Amaçları (SKA) arasında dördüncü sırada yer alan "Nitelikli Eğitim", sadece çocukların okula gitmesini sağlamakla kalmaz; aynı zamanda eğitimin içeriğinin, öğretmenlerin niteliğinin ve öğrenme ortamlarının kapsayıcılığının iyileştirilmesini hedefler.
+            </p>
+            <p>
+                Küresel ölçekte bakıldığında, eğitime erişim son yıllarda artış göstermiş olsa da, milyonlarca çocuk ve genç hala temel okuryazarlık ve matematik becerilerinden yoksundur. Özellikle Sahra Altı Afrika ve Güney Asya gibi bölgelerde eğitimde cinsiyet uçurumu ve altyapı eksiklikleri devam etmektedir. Eğitim, yoksulluk döngüsünü kırmanın, cinsiyet eşitliğini sağlamanın ve barışçıl toplumlar inşa etmenin anahtarıdır.
+            </p>
+        </div>
+
+        <div id="hedefler" class="page-section">
+            <h2>2030 Stratejik Hedefleri</h2>
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1000&auto=format&fit=crop" style="width:100%; height:350px; object-fit:cover; margin-bottom:30px; border-radius:5px;">
+
+            <p>Birleşmiş Milletler Genel Kurulu tarafından kabul edilen 2030 Gündemi kapsamında, Nitelikli Eğitim (SKA 4) için belirlenen yol haritası oldukça kapsamlıdır.</p>
+
+            <h3>4.1. Ücretsiz İlköğretim ve Ortaöğretim</h3>
+            <p>2030 yılına kadar tüm kız ve erkek çocuklarının ücretsiz, hakkaniyetli ve nitelikli ilköğretim ve ortaöğretimi tamamlamalarının sağlanması hedeflenmektedir. Bu kapsamda öğrencilerin yalnızca okula erişimi değil, etkili ve kalıcı öğrenme çıktıları elde etmeleri de amaçlanmaktadır. Eğitimde fırsat eşitliğinin sağlanması, güvenli ve kapsayıcı öğrenme ortamlarının oluşturulması ve eğitim kalitesinin artırılması öncelikli hedefler arasındadır.</p>
+
+            <h3>4.3. Teknik, Mesleki ve Yükseköğretime Erişim</h3>
+            <p> Kadın ve erkeklerin teknik, mesleki ve yükseköğretime eşit ve karşılanabilir biçimde erişebilmeleri amaçlanmaktadır. Bu doğrultuda bireylerin bilgi ve becerilerinin geliştirilmesi, istihdam olanaklarının artırılması ve yaşam boyu öğrenmenin desteklenmesi öncelikli hedefler arasında yer almaktadır. Eğitimde fırsat eşitliğini güçlendiren destek mekanizmalarının yaygınlaştırılması önemlidir.</p>
+            
+            <h3>4.5. Eğitimde Ayrımcılığın Sonlandırılması</h3>
+            <p> Eğitimde toplumsal cinsiyet eşitsizliklerinin ortadan kaldırılması ve engelliler ile dezavantajlı grupların eğitimin her kademesine eşit erişiminin sağlanması temel bir gereklilik olarak görülmektedir. Bu kapsamda, ayrımcılığa yol açan uygulamaların önlenmesi, kapsayıcı ve adil eğitim politikalarının hayata geçirilmesi büyük önem taşımaktadır. Özellikle engelli bireyler için erişilebilir fiziksel ortamların oluşturulması, destekleyici eğitim materyallerinin sağlanması ve bireysel ihtiyaçlara uygun eğitim yaklaşımlarının geliştirilmesi gerekmektedir. Aynı zamanda sosyoekonomik nedenlerle eğitimden uzaklaşma riski taşıyan bireylerin desteklenmesi, eğitimde eşitlik ve fırsat adaletinin güçlendirilmesine katkı sağlayacaktır. Böylece herkes için güvenli, kapsayıcı ve nitelikli bir eğitim ortamı oluşturulması amaçlanmaktadır.</p>
+        </div>
+
+        <div id="sorunlar" class="page-section">
+            <h2>Mevcut Küresel Sorunlar</h2>
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=1000&auto=format&fit=crop" style="width:100%; height:350px; object-fit:cover; margin-bottom:30px; border-radius:5px;">
+
+            <p>Yapılan ilerlemelere rağmen, dünya genelinde eğitim alanında ciddi krizler yaşanmaya devam etmektedir.</p>
+
+            <h3>1. Okula Erişim ve Devamlılık Problemleri</h3>
+            <p>Dünya genelinde ilköğretim çağındaki yaklaşık 57 milyon çocuk hâlâ okula erişememektedir. Bu çocukların yarısından fazlası Sahra Altı Afrika’da yaşamaktadır. Yoksulluk, altyapı eksiklikleri, çocuk işçiliği ve erken yaşta evlilik gibi faktörler, çocukların okula başlamasını ve eğitimlerine devam etmelerini zorlaştırmaktadır. Okula erişimin sağlanamaması, eğitimde fırsat eşitsizliklerini derinleştirerek toplumsal kalkınmayı olumsuz etkilemektedir</p>
+
+            <h3>2. Çatışma ve Krizlerin Eğitime Etkisi</h3>
+            <p>Dünya genelinde okula gidemeyen çocukların yaklaşık yüzde 50’si çatışma ve kriz bölgelerinde yaşamaktadır. Savaşlar, iç çatışmalar ve zorunlu göçler; okulların yıkılmasına, öğretmenlerin görevlerini sürdürememesine ve çocukların eğitimden tamamen kopmasına neden olmaktadır. Bu durum, özellikle mülteci ve yerinden edilmiş çocukların eğitim hakkına erişimini ciddi şekilde kısıtlamaktadır. Eğitimde yaşanan bu kesintiler, uzun vadede bireysel ve toplumsal kayıplara yol açmaktadır..</p>
+            <h3>3. Nitelikli Öğretmen Açığı</h3>
+            <p>Eğitimin kalitesini belirleyen en önemli unsurlardan biri nitelikli öğretmenlerdir. Ancak Birleşmiş Milletler verilerine göre, evrensel ilköğretim hedefine ulaşılabilmesi için önümüzdeki on yıl içinde yaklaşık 25,8 milyon yeni öğretmene ihtiyaç duyulmaktadır. Öğretmen açığı, özellikle kırsal ve dezavantajlı bölgelerde eğitimin niteliğini düşürmektedir. Bu nedenle öğretmen yetiştirme programlarının güçlendirilmesi ve öğretmenlerin çalışma koşullarının iyileştirilmesi büyük önem taşımaktadır.</p>
+        </div>
+
+        <div id="cozumler" class="page-section">
+            <h2>Çözüm Önerileri</h2>
+            <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?q=80&w=1000&auto=format&fit=crop" style="width:100%; height:350px; object-fit:cover; margin-bottom:30px; border-radius:5px;">
+
+            <p>Sorunların üstesinden gelmek için ulusal ve uluslararası düzeyde koordineli bir çaba gerekmektedir.</p>
+            
+            <h3>Yatırımların Artırılması</h3>
+            <p> Hükümetler, eğitimi yalnızca bir “harcama kalemi” olarak değil, toplumsal ve ekonomik kalkınmanın temelini oluşturan uzun vadeli bir yatırım olarak görmelidir. Ücretsiz eğitim anlayışı, sadece okul harçlarının kaldırılmasıyla sınırlı kalmamalı; ders kitapları, ulaşım, kırtasiye ve üniforma gibi aileler için yük oluşturan gizli maliyetlerin de karşılanmasını kapsamalıdır. Bu tür destekler, özellikle dezavantajlı grupların eğitime erişimini artırarak okul terk oranlarının azalmasına katkı sağlar. Eğitime yapılan sürdürülebilir yatırımlar, nitelikli insan kaynağının yetişmesine ve toplumların geleceğe daha güçlü hazırlanmasına olanak tanır.</p>
+            <h3>Teknoloji ve İnovasyonun Entegrasyonu</h3>
+            <p>Eğitimde fırsat eşitliğinin sağlanabilmesi için dijital uçurumun azaltılması büyük önem taşımaktadır. Bu kapsamda internet erişiminin temel bir ihtiyaç olarak değerlendirilmesi ve tüm öğrenciler için erişilebilir hale getirilmesi gerekmektedir. Hibrit ve uzaktan eğitim modellerinin yaygınlaştırılması, coğrafi engeller, fiziksel yetersizlikler veya olağanüstü durumlar nedeniyle okula devam edemeyen öğrenciler için önemli bir alternatif sunmaktadır. Ayrıca dijital eğitim araçlarının etkin kullanımı, öğrenme süreçlerini daha esnek ve verimli hale getirerek eğitimde kaliteyi artırmaktadır. Teknoloji destekli eğitim yaklaşımları, öğrencilere bilgiye her zaman ve her yerden ulaşma imkânı sağlamaktadır.</p>
+        </div>
+
+        <div id="anket" class="page-section">
+            <h2>Üniversite Durum Değerlendirmesi</h2>
+            
+            <p>Web Tasarım dersi kapsamında gerçekleştirdiğimiz proje çalışmasında, <strong>Dört Piksel</strong> grubu olarak mevcut eğitim ortamına dair bazı tespitlerde bulunduk.</p>
+
+            <h3>Gözlemlerimiz ve Değerlendirmelerimiz</h3>
+            <p>Eğitim hayatına ilişkin yapılan değerlendirmeler, öğrencilerin ders içeriklerini her zaman yeterince güncel bulmadığını, uygulamalı eğitim olanaklarının ve teknolojik altyapının geliştirilmesi gerektiğini göstermektedir.</p>
+            <p>Bununla birlikte öğretim elemanlarına erişim, derslik ve kampüs ortamlarının öğrenmeyi desteklemesi konusunda da eşitlik sorunları yaşandığı ifade edilmektedir.</p>
+
+            <hr style="margin: 40px 0; border: 0; border-top: 1px dashed #C5192D;">
+            
+            <h3>Ön Değerlendirme Grafiği (Temsili Veriler)</h3>
+            <p>Bizim gözlemlerimiz, şimdiye kadar elde edilen öncül anket verileriyle paralellik göstermektedir.</p>
+            
+            <div class="grafik-alani">
+                <div class="grafik-satir">
+                    <span class="grafik-baslik">Adil ve Objektif Değerlendirme</span>
+                    <div class="bar-arkaplan">
+                        <div class="bar-doluluk" style="width: 85%; background-color: #259905;">%85</div>
+                    </div>
+                </div>
+
+                <div class="grafik-satir">
+                    <span class="grafik-baslik">Teknolojik Altyapı Yeterliliği</span>
+                    <div class="bar-arkaplan">
+                        <div class="bar-doluluk" style="width: 57%; background-color: #ee8f0a;">%57</div>
+                    </div>
+                </div>
+
+                <div class="grafik-satir">
+                    <span class="grafik-baslik">Kampüs Ortamı ve Sosyal Alanlar</span>
+                    <div class="bar-arkaplan">
